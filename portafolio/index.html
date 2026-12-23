@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camila Fevre Seguel · Fotografía</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#262927;font:300 16px/1.55 Inter,Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input,textarea{font:inherit;background:none;border:0;padding:0;color:inherit}a:hover,button:hover{color:#956345}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:2vw}header,footer{padding:28px 5vw;font-size:14px}header>a{font-size:20px;letter-spacing:-.05em;font-weight:500}main,section{margin:0 5vw 10vw}img{display:block;width:100%;-webkit-touch-callout:none;user-select:none}h1,h2,h3{font-weight:300;letter-spacing:-.055em;line-height:1.04;margin:0}h1,h2{font-size:clamp(42px,6vw,105px)}h3{font-size:clamp(24px,3vw,52px)}small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:500}.hero{display:grid;grid-template-columns:1fr 2.25fr;align-items:center;gap:4vw;min-height:76vh}.hero h1{font-size:clamp(44px,5.6vw,110px);margin:24px 0 40px}.hero img{max-height:75vh;object-fit:cover}.line{margin-top:15px}.arrows{display:flex;gap:22px;font-size:26px}.index{display:grid;grid-template-columns:1fr 1fr;gap:6vw 4vw;margin-top:5vw}.card img{aspect-ratio:1.45;object-fit:cover;transition:opacity .3s}.card:hover img{opacity:.84}.split{display:grid;grid-template-columns:1fr 1fr;gap:7vw;padding-top:6vw;border-top:1px solid #bbbcb5}.split p,.intro{max-width:48ch;font-size:clamp(18px,1.6vw,25px)}#contacto{background:#e4e5dd;margin:0;padding:7vw 5vw}input,textarea{width:100%;display:block;border-bottom:1px solid #83877e;padding:10px 0;margin-bottom:24px;border-radius:0}form button,.link{display:inline-block;border-bottom:1px solid;padding-bottom:5px;font-weight:500}.gallery{columns:2;column-gap:3vw;margin:5vw 0}.photo{display:block;width:100%;margin-bottom:3vw;cursor:zoom-in;break-inside:avoid;text-align:left}.photo img{margin-bottom:8px}.series h1{margin-top:5vw}dialog{background:#171816;color:white;border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none}dialog[open]{display:grid;grid-template-rows:60px minmax(0,1fr) 70px}dialog img{height:100%;min-height:0;object-fit:contain}dialog button{font-size:30px;padding:0 22px}#closeView{justify-self:end;font-size:40px}dialog .line{margin:0}body:has(dialog[open]){overflow:hidden}
+@media(max-width:750px){header{flex-wrap:wrap;padding:18px 5vw}nav{gap:16px;font-size:13px}.hero,.split,.index{grid-template-columns:1fr;gap:30px}.hero{min-height:0;display:flex;flex-direction:column-reverse;align-items:stretch}.hero img{height:49vh}.hero h1{margin:10px 0 18px}.gallery{columns:1}.photo{margin-bottom:25px}main,section{margin-bottom:70px}.split{padding-top:36px}footer{font-size:12px}#contacto{padding:44px 5vw}dialog .line{font-size:12px}}
+</style>
+<header><a href="#inicio">Camila Fevre</a><nav><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
+<main id="content"></main>
+<section id="sobre" class="split"><img src="/2.jpg" alt="Camila Fevre en la exposición de Cámara Lúcida" loading="lazy"><div><h2>Sobre mí</h2><p>Soy Camila Fevre Seguel, fotógrafa independiente y trabajadora social de Santiago de Chile.</p><p>Me interesa conocer las historias de las personas que fotografío y cómo se relacionan con los espacios que habitan. Desde 2024 trabajo en fotografía independiente y soy cofundadora de Nat Producciones.</p></div></section>
+<section class="split" id="contacto"><div><h2>Contacto</h2><p>Para encargos, exposiciones o consultas por copias de mis fotografías, escríbeme.</p><a href="mailto:cami.fevreseguel@gmail.com">cami.fevreseguel@gmail.com ↗</a></div>
+<form id="contact"><label>Nombre<input required name="nombre" autocomplete="name" maxlength="100"></label><label>Correo electrónico<input required name="correo" type="email" autocomplete="email"></label><label>Mensaje<textarea required rows="4" maxlength="1200" name="mensaje"></textarea></label><button>Continuar en tu correo ↗</button><p style="font-size:13px">Se abrirá tu aplicación de correo para que envíes el mensaje.</p></form></section>
+<footer>© Camila Fevre Seguel · 2026<a href="#inicio">Volver al inicio ↑</a></footer>
+<dialog id="viewer" aria-label="Visor de fotografías"><button id="closeView" aria-label="Cerrar">×</button><img id="large" alt=""><div class="line"><button id="prev" aria-label="Anterior">←</button><span id="caption" aria-live="polite"></span><button id="next" aria-label="Siguiente">→</button></div></dialog>
+<script>
+const projects=[
+['personaje','Habitando al Personaje',[3,4,5,6,7,8,9,10,11,12,13,14,15],'Santiago · 2026','Mario Órbenes interpreta a María Paula en una obra de improvisación. La acompañé al Mall Plaza Oeste para fotografiar qué pasa cuando el personaje sale del escenario.',9],
+['exposicion','Cámara Lúcida',[16,17],'Valparaíso · Julio 2026','Registro de la exposición de fotografía en la Escuela Cámara Lúcida.',16],
+['padre-las-casas','Paisajes y naturaleza',[20,21,22,23],'Fotografía','Naturaleza muerta en Padre Las Casas y una selección de paisajes.',23],
+['otros','Otros trabajos',[18,19,1],'Selección','',18]
+];
+const titles={9:'Cisne Negro',10:'Cisne Negro',11:'Bailo tango con una pistola',13:'Retrato a María Paula',14:'Retrato a María Paula',19:'La Pecera',20:'Naturaleza muerta en Padre Las Casas'};
+const $=id=>document.getElementById(id);
+const viewer=$('viewer');
+let active,position,cover=0;
+function picture(id,label){return '<img draggable="false" src="/'+id+'.jpg" alt="'+(titles[id]||label)+'">'}
+function render(){
+ const key=location.hash.slice(1);
+ active=projects.find(p=>p[0]===key);
+ if(active){
+ const [slug,name,ids,place,description]=active;
+ const nextProject=projects[(projects.indexOf(active)+1)%projects.length];
+ $('content').innerHTML='<div class="series"><a href="#proyectos">← Proyectos</a><h1>'+name+'</h1><p>'+place+'</p><p class="intro">'+description+'</p><div class="gallery">'+ids.map((id,i)=>'<button class="photo" data-index="'+i+'">'+picture(id,name+' '+(i+1))+(titles[id]||'')+'</button>').join('')+'</div><a class="link" href="#'+nextProject[0]+'">Siguiente proyecto · '+nextProject[1]+' →</a></div>';
+ }else{
+ const [slug,name,ids,place,description,image]=projects[cover];
+ $('content').innerHTML='<div class="hero"><div><small>Fotografía · Chile</small><h1>'+name+'</h1><a class="link" href="#'+slug+'">Ver proyecto ↗</a></div><div><a href="#'+slug+'">'+picture(image,name)+'</a><div class="line"><small>'+place+'</small><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1">←</button><button aria-label="Proyecto siguiente" data-move="1">→</button></div></div></div></div><div id="proyectos" style="padding-top:8vw"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3>↗</div></a>').join('')+'</div></div>';
+ }
+}
+function route(){
+ viewer.close();render();
+ const target=$(location.hash.slice(1));
+ if(target && ['sobre','contacto','proyectos'].includes(target.id))target.scrollIntoView();
+ else scrollTo(0,0);
+}
+function show(i){
+ const ids=active[2];
+ position=(i+ids.length)%ids.length;
+ const id=ids[position];
+ $('large').src='/'+id+'.jpg';
+ $('large').alt=titles[id]||active[1];
+ $('caption').textContent=$('large').alt+' · '+(position+1)+' / '+ids.length;
+ if(!viewer.open)viewer.showModal();
+}
+$('content').onclick=e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ if(button.dataset.move){cover=(cover+Number(button.dataset.move)+projects.length)%projects.length;render()}
+ else show(Number(button.dataset.index));
+};
+$('prev').onclick=()=>show(position-1);
+$('next').onclick=()=>show(position+1);
+$('closeView').onclick=()=>viewer.close();
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')show(position-1);if(e.key==='ArrowRight')show(position+1);if(e.key==='Escape')viewer.close()};
+document.oncontextmenu=e=>{if(e.target.closest('img,dialog,.photo'))e.preventDefault()};
+document.ondragstart=e=>{if(e.target.closest('img'))e.preventDefault()};
+$('contact').onsubmit=e=>{
+ e.preventDefault();
+ const data=new FormData(e.target);
+ location.href='mailto:cami.fevreseguel@gmail.com?subject='+encodeURIComponent('Fotografía · '+data.get('nombre'))+'&body='+encodeURIComponent(data.get('mensaje')+'\n\n'+data.get('nombre')+'\n'+data.get('correo'));
+};
+window.onhashchange=route;
+route();
+</script></html>
+
