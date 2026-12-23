@@ -18,14 +18,38 @@
 @media (orientation: landscape) and (prefers-reduced-motion: reduce) {
   .water-cover img { animation: none; }
 }
+
+header {position:absolute;inset:0 0 auto;z-index:3;justify-content:flex-end;padding:18px 5vw;pointer-events:none}
+header nav {pointer-events:auto;gap:8px}
+header a, .link, form button, .series>a, footer a {display:inline-flex;align-items:center;padding:8px 14px;border:1px solid currentColor;border-radius:999px;text-decoration:none}
+header a {color:white;background:#172127bb;font-size:14px}
+header a:hover {background:#172127;color:white}
+body:not(.home) header {position:relative;padding-block:18px}
+body:not(.home) header a {color:#262927;background:transparent}
+.card {display:block;overflow:hidden;border:1px solid #d8d9d1;border-radius:14px;background:#fff;transition:transform .24s ease,box-shadow .24s ease}
+.card .line {margin:0;padding:16px 20px}
+.card:focus-visible,.card:hover {transform:translateY(-6px) scale(1.01);box-shadow:0 12px 25px #26292716}
+.photo img {margin:0}
+#toTop {position:fixed;bottom:20px;right:20px;z-index:4;border:1px solid #b8bab1;background:#f6f5f0f2;border-radius:50%;width:46px;height:46px;font-size:23px;box-shadow:0 2px 12px #0002}
+#viewer[open] {display:block;background:transparent;color:white;overflow:hidden}
+#viewer::backdrop {background:#15191bc2}
+#viewer .stage {position:absolute;inset:64px clamp(48px,8vw,120px) 60px;display:grid;place-items:center;overflow:hidden;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+#viewer img {width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;transform:scale(var(--zoom,1));transform-origin:var(--origin,50% 50%);cursor:zoom-in;transition:transform .18s ease}
+#viewer.zoomed img {cursor:zoom-out}
+#viewer button {position:absolute;z-index:1;width:42px;height:42px;padding:0;border-radius:50%;background:#202526b8;color:white;border:1px solid #ffffff65;font-size:23px;display:grid;place-items:center}
+#closeView {top:12px;right:16px} #prev,#next {top:50%;transform:translateY(-50%)} #prev {left:6px} #next {right:6px}
+#viewer .zoom-controls {position:absolute;bottom:11px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+#viewer .zoom-controls button {position:static}
+@media(prefers-reduced-motion:reduce){.card,#viewer img{transition:none}}
 </style>
-<header><a href="#inicio">Camila Fevre</a><nav><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
+<header><nav aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
 <main id="content"></main>
 <section id="sobre" class="split"><img src="/2.jpg" alt="Camila Fevre en la exposición de Cámara Lúcida" loading="lazy"><div><h2>Sobre mí</h2><p>Soy Camila Fevre Seguel, fotógrafa independiente y trabajadora social de Santiago de Chile.</p><p>Me interesa conocer las historias de las personas que fotografío y cómo se relacionan con los espacios que habitan. Desde 2024 trabajo en fotografía independiente y soy cofundadora de Nat Producciones.</p></div></section>
 <section class="split" id="contacto"><div><h2>Contacto</h2><p>Para encargos, exposiciones o consultas por copias de mis fotografías, escríbeme.</p><a href="mailto:cami.fevreseguel@gmail.com">cami.fevreseguel@gmail.com ↗</a></div>
 <form id="contact"><label>Nombre<input required name="nombre" autocomplete="name" maxlength="100"></label><label>Correo electrónico<input required name="correo" type="email" autocomplete="email"></label><label>Mensaje<textarea required rows="4" maxlength="1200" name="mensaje"></textarea></label><button>Continuar en tu correo ↗</button><p style="font-size:13px">Se abrirá tu aplicación de correo para que envíes el mensaje.</p></form></section>
-<footer>© Camila Fevre Seguel · 2026<a href="#inicio">Volver al inicio ↑</a></footer>
-<dialog id="viewer" aria-label="Visor de fotografías"><button id="closeView" aria-label="Cerrar">×</button><img id="large" alt=""><div class="line"><button id="prev" aria-label="Anterior">←</button><span id="caption" aria-live="polite"></span><button id="next" aria-label="Siguiente">→</button></div></dialog>
+<footer>© Camila Fevre Seguel · 2026</footer>
+<button id="toTop" type="button" aria-label="Volver arriba" hidden>↑</button>
+<dialog id="viewer" aria-label="Visor de fotografías"><button id="closeView" aria-label="Cerrar">×</button><div class="stage"><img id="large" alt=""></div><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button><div class="zoom-controls"><button id="less" aria-label="Reducir zoom">−</button><button id="resetZoom" aria-label="Restablecer zoom">1×</button><button id="more" aria-label="Aumentar zoom">+</button></div></dialog>
 <script>
 const projects=[
 ['personaje','Habitando al Personaje',[3,4,5,6,7,8,9,10,11,12,13,14,15],'Santiago · 2026','Mario Órbenes interpreta a María Paula en una obra de improvisación. La acompañé al Mall Plaza Oeste para fotografiar qué pasa cuando el personaje sale del escenario.',9],
@@ -41,12 +65,13 @@ function picture(id,label){return '<img draggable="false" src="/'+id+'.jpg" alt=
 function render(){
  const key=location.hash.slice(1);
  active=projects.find(p=>p[0]===key);
+ document.body.classList.toggle('home',!active);
  if(active){
  const [slug,name,ids,place,description]=active;
  const nextProject=projects[(projects.indexOf(active)+1)%projects.length];
- $('content').innerHTML='<div class="series"><a href="#proyectos">← Proyectos</a><h1>'+name+'</h1><p>'+place+'</p><p class="intro">'+description+'</p><div class="gallery">'+ids.map((id,i)=>'<button class="photo" data-index="'+i+'">'+picture(id,name+' '+(i+1))+(titles[id]||'')+'</button>').join('')+'</div><a class="link" href="#'+nextProject[0]+'">Siguiente proyecto · '+nextProject[1]+' →</a></div>';
+ $('content').innerHTML='<div class="series"><a href="#proyectos">← Proyectos</a><h1>'+name+'</h1><p>'+place+'</p><p class="intro">'+description+'</p><div class="gallery">'+ids.map((id,i)=>'<button class="photo" data-index="'+i+'">'+picture(id,name+' '+(i+1))+'</button>').join('')+'</div><a class="link" href="#'+nextProject[0]+'">Siguiente proyecto · '+nextProject[1]+' →</a></div>';
  }else{
- $('content').innerHTML='<div class="water-cover"><img src="/1.jpg" alt="Agua azul entre rocas" draggable="false"><div><h1>Portafolio <span aria-hidden="true">✦</span> fotográfico</h1><p>Camila Fevre Seguel</p></div></div><div id="proyectos" style="padding-top:8vw"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3>↗</div></a>').join('')+'</div></div>';
+ $('content').innerHTML='<div class="water-cover"><img src="/1.jpg" alt="Agua azul entre rocas" draggable="false"><div><h1>Portafolio <span aria-hidden="true">✦</span> fotográfico</h1><p>Camila Fevre Seguel</p></div></div><div id="proyectos" style="padding-top:8vw"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3></div></a>').join('')+'</div></div>';
  }
 }
 function route(){
@@ -61,7 +86,7 @@ function show(i){
  const id=ids[position];
  $('large').src='/'+id+'.jpg';
  $('large').alt=titles[id]||active[1];
- $('caption').textContent=$('large').alt+' · '+(position+1)+' / '+ids.length;
+ resetZoom();
  if(!viewer.open)viewer.showModal();
 }
 $('content').onclick=e=>{
@@ -80,6 +105,32 @@ $('contact').onsubmit=e=>{
  const data=new FormData(e.target);
  location.href='mailto:cami.fevreseguel@gmail.com?subject='+encodeURIComponent('Fotografía · '+data.get('nombre'))+'&body='+encodeURIComponent(data.get('mensaje')+'\n\n'+data.get('nombre')+'\n'+data.get('correo'));
 };
+let zoom=1;
+function setZoom(value){
+ zoom=Math.max(1,Math.min(4,value));
+ $('large').style.setProperty('--zoom',zoom);
+ viewer.classList.toggle('zoomed',zoom>1);
+}
+function resetZoom(){
+ $('large').style.setProperty('--origin','50% 50%');
+ setZoom(1);
+}
+$('more').onclick=()=>setZoom(zoom+.5);
+$('less').onclick=()=>setZoom(zoom-.5);
+$('resetZoom').onclick=resetZoom;
+const stage=viewer.querySelector('.stage');
+function origin(event){
+ const box=stage.getBoundingClientRect();
+ $('large').style.setProperty('--origin',((event.clientX-box.left)/box.width*100)+'% '+((event.clientY-box.top)/box.height*100)+'%');
+}
+$('large').onclick=event=>{if(zoom>1)resetZoom();else{origin(event);setZoom(2)}};
+stage.addEventListener('wheel',event=>{event.preventDefault();origin(event);setZoom(zoom+(event.deltaY<0?.25:-.25))},{passive:false});
+stage.addEventListener('pointermove',event=>{if(zoom>1&&event.pointerType==='mouse')origin(event)});
+const toTop=$('toTop');
+function updateTop(){toTop.hidden=scrollY<350}
+window.addEventListener('scroll',updateTop,{passive:true});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+updateTop();
 window.onhashchange=route;
 route();
 </script></html>
