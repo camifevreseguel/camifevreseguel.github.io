@@ -66,6 +66,21 @@ header nav a,body:not(.home) header nav a {font-size:13px}
 
 .series .intro { max-width: none; width: 100%; text-align: justify; hyphens: none; -webkit-hyphens: none; word-break: normal; overflow-wrap: normal; }
 body {hyphens:none;-webkit-hyphens:none;word-break:normal}
+
+/* Shared content width; covers remain edge to edge. */
+:root {--content-width:1000px;--page-gutter:max(5vw,calc((100vw - var(--content-width))/2))}
+main {margin:0 0 72px}
+.water-cover,.project-cover {margin-inline:0}
+#proyectos,.series,#sobre {width:90%;max-width:var(--content-width);margin-inline:auto}
+#proyectos {padding-top:32px}
+.index {margin-top:32px;gap:48px 32px}
+.series h1 {margin-top:36px}
+.series .gallery {margin-block:40px;column-gap:28px}
+#sobre {margin-bottom:72px;padding-top:48px}
+#sobre>div {max-width:none}
+#contacto {padding:56px var(--page-gutter);gap:48px}
+header,body:not(.home) header,footer {padding-inline:var(--page-gutter)}
+@media(max-width:750px){main{margin-bottom:48px}#sobre{margin-bottom:48px;padding-top:32px}#proyectos{padding-top:24px}.index{margin-top:24px;gap:32px}.series h1{margin-top:28px}#contacto{padding-block:40px;gap:30px}}
 </style>
 <header><nav aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
 <main id="content"></main>
@@ -99,7 +114,7 @@ function render(){
  const nextProject=projects[(projects.indexOf(active)+1)%projects.length];
  $('content').innerHTML='<div class="project-cover" style="--project-photo:url(/'+active[5]+'.jpg)"></div><div class="series"><a href="#proyectos">← Proyectos</a><h1>'+name+'</h1><p>'+place+'</p><div class="intro">'+(slug==='personaje'?exhibitionText:description?'<p>'+description+'</p>':'')+'</div><div class="gallery">'+mainPhotos.map(photoButton).join('')+'</div>'+annex+'<a class="link" href="#'+nextProject[0]+'">Siguiente proyecto · '+nextProject[1]+' →</a></div>';
  }else{
- $('content').innerHTML='<div class="water-cover"><img src="/1.jpg" alt="Agua azul entre rocas" draggable="false"><div><h1>Portafolio <span aria-hidden="true">✦</span> fotográfico</h1><p>Camila Fevre Seguel</p></div></div><div id="proyectos" style="padding-top:8vw"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3></div></a>').join('')+'</div></div>';
+ $('content').innerHTML='<div class="water-cover"><img src="/1.jpg" alt="Agua azul entre rocas" draggable="false"><div><h1>Portafolio <span aria-hidden="true">✦</span> fotográfico</h1><p>Camila Fevre Seguel</p></div></div><div id="proyectos"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3></div></a>').join('')+'</div></div>';
  }
 }
 function route(){
