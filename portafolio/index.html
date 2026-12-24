@@ -61,10 +61,11 @@ header nav a,body:not(.home) header nav a {font-size:13px}
 #sobre > div {display:flow-root;max-width:1000px;margin-inline:auto}
 #sobre h2 {margin-bottom:20px}
 #sobre img {float:right;width:38%;max-width:360px;margin:0 0 16px 24px}
-#sobre p {text-align:justify;max-width:none;margin:0 0 1em;hyphens:auto}
+#sobre p {text-align:justify;max-width:none;margin:0 0 1em;hyphens:none;-webkit-hyphens:none}
 @media(max-width:480px){#sobre img{width:42%;margin-left:14px}}
 
-.series .intro { max-width: 90ch; width: 100%; text-align: justify; hyphens: auto; }
+.series .intro { max-width: none; width: 100%; text-align: justify; hyphens: none; -webkit-hyphens: none; word-break: normal; overflow-wrap: normal; }
+body {hyphens:none;-webkit-hyphens:none;word-break:normal}
 </style>
 <header><nav aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
 <main id="content"></main>
