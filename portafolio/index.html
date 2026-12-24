@@ -48,6 +48,8 @@ body.home header nav a, body.home header nav a:hover { color: #fff; font-weight:
 body:not(.home) header {position:absolute;padding:18px 5vw;}
 body:not(.home) header nav a {color:#fff;font-weight:700;background:transparent;border:0;border-radius:0;padding:6px 8px;text-shadow:0 1px 5px #000b;}
 .social-links{grid-column:1 / -1;display:flex;gap:10px;margin-top:0}.social-links a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a7a99f;border-radius:50%;transition:background-color .2s}.social-links a:hover{background:#f6f5f0}.social-links img{width:21px;height:21px}
+
+.series > a:first-child { margin-top: 20px; }
 </style>
 <header><nav aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav></header>
 <main id="content"></main>
@@ -81,7 +83,7 @@ function render(){
  const nextProject=projects[(projects.indexOf(active)+1)%projects.length];
  $('content').innerHTML='<div class="project-cover" style="--project-photo:url(/'+active[5]+'.jpg)"></div><div class="series"><a href="#proyectos">← Proyectos</a><h1>'+name+'</h1><p>'+place+'</p><div class="intro">'+(slug==='personaje'?exhibitionText:description?'<p>'+description+'</p>':'')+'</div><div class="gallery">'+mainPhotos.map(photoButton).join('')+'</div>'+annex+'<a class="link" href="#'+nextProject[0]+'">Siguiente proyecto · '+nextProject[1]+' →</a></div>';
  }else{
- $('content').innerHTML='<div class="water-cover"><img src="/1.jpg" alt="Agua azul entre rocas" draggable="false"><div><h1>Portafolio <span aria-hidden="true">✦</span> fotográfico</h1><p>Camila Fevre Seguel</p></div></div><div id="proyectos" style="padding-top:8vw"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3></div></a>').join('')+'</div></div>';
+ $('content').innerHTML='<div class="water-cover"><img src="/13.jpg" alt="Retrato a María Paula con luz roja" draggable="false"><div><h1>Portafolio <span aria-hidden="true">✦</span> fotográfico</h1><p>Camila Fevre Seguel</p></div></div><div id="proyectos" style="padding-top:8vw"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3></div></a>').join('')+'</div></div>';
  }
 }
 function route(){
