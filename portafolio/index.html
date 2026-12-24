@@ -74,7 +74,7 @@ header nav a,body:not(.home) header nav a {font-size:13px}
 <dialog id="viewer" aria-label="Visor de fotografías"><button id="closeView" aria-label="Cerrar">×</button><div class="stage"><img id="large" alt=""></div><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button><div class="zoom-controls"><button id="less" aria-label="Reducir zoom">−</button><button id="resetZoom" aria-label="Restablecer zoom">1×</button><button id="more" aria-label="Aumentar zoom">+</button></div></dialog>
 <script>
 const projects=[
-['personaje','Habitando al Personaje',[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],'Santiago · 2026','Mario Órbenes interpreta a María Paula en una obra de improvisación. La acompañé al Mall Plaza Oeste para fotografiar qué pasa cuando el personaje sale del escenario.',9],
+['personaje','Habitando al Personaje',[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],'Santiago · 2026','Mario Órbenes interpreta a María Paula en una obra de improvisación. La acompañé al Mall Plaza Oeste para fotografiar qué pasa cuando el personaje sale del escenario.',13],
 ['padre-las-casas','Paisajes y naturaleza',[20,21,22,23],'Fotografía','Naturaleza muerta en Padre Las Casas y una selección de paisajes.',23],
 ['otros','Otros trabajos',[18,19,1],'Selección','',18]
 ];
@@ -96,7 +96,7 @@ function render(){
  const nextProject=projects[(projects.indexOf(active)+1)%projects.length];
  $('content').innerHTML='<div class="project-cover" style="--project-photo:url(/'+active[5]+'.jpg)"></div><div class="series"><a href="#proyectos">← Proyectos</a><h1>'+name+'</h1><p>'+place+'</p><div class="intro">'+(slug==='personaje'?exhibitionText:description?'<p>'+description+'</p>':'')+'</div><div class="gallery">'+mainPhotos.map(photoButton).join('')+'</div>'+annex+'<a class="link" href="#'+nextProject[0]+'">Siguiente proyecto · '+nextProject[1]+' →</a></div>';
  }else{
- $('content').innerHTML='<div class="water-cover"><img src="/13.jpg" alt="Retrato a María Paula con luz roja" draggable="false"><div><h1>Portafolio <span aria-hidden="true">✦</span> fotográfico</h1><p>Camila Fevre Seguel</p></div></div><div id="proyectos" style="padding-top:8vw"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3></div></a>').join('')+'</div></div>';
+ $('content').innerHTML='<div class="water-cover"><img src="/1.jpg" alt="Agua azul entre rocas" draggable="false"><div><h1>Portafolio <span aria-hidden="true">✦</span> fotográfico</h1><p>Camila Fevre Seguel</p></div></div><div id="proyectos" style="padding-top:8vw"><h2>Proyectos</h2><div class="index">'+projects.map(([s,n,,,d,id])=>'<a class="card" href="#'+s+'">'+picture(id,n)+'<div class="line"><h3>'+n+'</h3></div></a>').join('')+'</div></div>';
  }
 }
 function route(){
